@@ -1,0 +1,49 @@
+import discord , os , random, requests
+from discord.ext import commands
+
+# Configuración de intents
+intents = discord.Intents.default()
+intents.message_content = True
+intents.members = True
+
+# Prefijo de comandos
+bot = commands.Bot(command_prefix="!", intents=intents)
+
+# Evento cuando el bot se conecta
+
+intents = discord.Intents.default()
+intents.message_content = True
+bot = commands.Bot(command_prefix="!", intents=intents)
+
+@bot.command()
+async def pokes(ctx):
+
+    regiones = {
+        "kanto": ["Bulbasaur", "Charmander", "Squirtle"],
+        "johto": ["Chikorita", "Cyndaquil", "Totodile"],
+        "hoenn": ["Treecko", "Torchic", "Mudkip"],
+        "sinnoh": ["Turtwig", "Chimchar", "Piplup"],
+        "unova": ["Snivy", "Tepig", "Oshawott"],
+        "kalos": ["Chespin", "Fennekin", "Froakie"],
+        "alola": ["Rowlet", "Litten", "Popplio"],
+        "galar": ["Grookey", "Scorbunny", "Sobble"],
+        "paldea": ["Sprigatito", "Fuecoco", "Quaxly"]
+    }
+
+    await ctx.send(
+        "🌍 **Elige una región escribiendo su nombre:**\n"
+        "Kanto\nJohto\nHoenn\nSinnoh\nUnova\nKalos\nAlola\nGalar\nPaldea"
+    )
+
+    def check(m):
+        return m.author == ctx.author and m.channel == ctx.channel
+
+    msg = await bot.wait_for("message", check=check)
+
+    region = msg.content.lower()
+
+    if region in regiones:
+        pokemon = random.choice(regiones[region])
+        await ctx.send(f"🎉 Tu Pokémon inicial de **{region.capitalize()}** es **{pokemon}**!")
+    else:
+        await ctx.send("❌ Región no válida.")
