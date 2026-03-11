@@ -1,0 +1,96 @@
+import discord , os , random, requests
+from discord.ext import commands
+
+# Configuración de intents
+intents = discord.Intents.default()
+intents.message_content = True
+intents.members = True
+
+# Prefijo de comandos
+bot = commands.Bot(command_prefix="!", intents=intents)
+
+# Evento cuando el bot se conecta
+
+intents = discord.Intents.default()
+intents.message_content = True
+bot = commands.Bot(command_prefix="!", intents=intents)
+
+
+@bot.command()
+async def legendario(ctx):
+
+
+
+    legendarios = {
+
+        "Articuno": {"tipo": "Hielo/Volador", "info": "Un ave legendaria que controla el hielo."},
+        "Zapdos": {"tipo": "Eléctrico/Volador", "info": "Un ave legendaria que genera tormentas eléctricas."},
+        "Moltres": {"tipo": "Fuego/Volador", "info": "Un ave legendaria que aparece envuelta en llamas."},
+
+        "Mewtwo": {"tipo": "Psíquico", "info": "Un Pokémon creado mediante ingeniería genética."},
+        "Mew": {"tipo": "Psíquico", "info": "Se dice que contiene el ADN de todos los Pokémon."},
+
+        "Raikou": {"tipo": "Eléctrico", "info": "Representa la velocidad del rayo."},
+        "Entei": {"tipo": "Fuego", "info": "Cada rugido suyo crea un volcán."},
+        "Suicune": {"tipo": "Agua", "info": "Puede purificar cualquier agua."},
+
+        "Lugia": {"tipo": "Psíquico/Volador", "info": "Guardian de los mares."},
+        "Ho-Oh": {"tipo": "Fuego/Volador", "info": "Un Pokémon que trae felicidad eterna."},
+
+        "Regirock": {"tipo": "Roca", "info": "Hecho completamente de rocas antiguas."},
+        "Regice": {"tipo": "Hielo", "info": "Su cuerpo está hecho de hielo eterno."},
+        "Registeel": {"tipo": "Acero", "info": "Tiene un cuerpo más duro que cualquier metal."},
+
+        "Latias": {"tipo": "Dragón/Psíquico", "info": "Puede volverse invisible."},
+        "Latios": {"tipo": "Dragón/Psíquico", "info": "Puede volar más rápido que un avión."},
+
+        "Kyogre": {"tipo": "Agua", "info": "Puede expandir los océanos."},
+        "Groudon": {"tipo": "Tierra", "info": "Puede expandir los continentes."},
+        "Rayquaza": {"tipo": "Dragón/Volador", "info": "Vive en la capa de ozono."},
+
+        "Uxie": {"tipo": "Psíquico", "info": "Representa el conocimiento."},
+        "Mesprit": {"tipo": "Psíquico", "info": "Representa las emociones."},
+        "Azelf": {"tipo": "Psíquico", "info": "Representa la fuerza de voluntad."},
+
+        "Dialga": {"tipo": "Acero/Dragón", "info": "Controla el tiempo."},
+        "Palkia": {"tipo": "Agua/Dragón", "info": "Controla el espacio."},
+        "Giratina": {"tipo": "Fantasma/Dragón", "info": "Gobierna el mundo distorsión."},
+
+        "Cresselia": {"tipo": "Psíquico", "info": "Representa los sueños."},
+        "Darkrai": {"tipo": "Siniestro", "info": "Provoca pesadillas."},
+
+        "Arceus": {"tipo": "Normal", "info": "Se dice que creó el universo Pokémon."},
+
+        "Victini": {"tipo": "Psíquico/Fuego", "info": "Trae la victoria a su entrenador."},
+
+        "Reshiram": {"tipo": "Dragón/Fuego", "info": "Representa la verdad."},
+        "Zekrom": {"tipo": "Dragón/Eléctrico", "info": "Representa los ideales."},
+        "Kyurem": {"tipo": "Dragón/Hielo", "info": "El cascarón del dragón original."},
+
+        "Xerneas": {"tipo": "Hada", "info": "Da vida eterna."},
+        "Yveltal": {"tipo": "Siniestro/Volador", "info": "Absorbe energía vital."},
+        "Zygarde": {"tipo": "Dragón/Tierra", "info": "Protege el equilibrio del ecosistema."},
+
+        "Solgaleo": {"tipo": "Psíquico/Acero", "info": "Conocido como la bestia que devora el sol."},
+        "Lunala": {"tipo": "Psíquico/Fantasma", "info": "Representa la luna."},
+        "Necrozma": {"tipo": "Psíquico", "info": "Puede absorber luz."},
+
+        "Zacian": {"tipo": "Hada", "info": "Un legendario guerrero con espada."},
+        "Zamazenta": {"tipo": "Lucha", "info": "Protege con su escudo."},
+        "Eternatus": {"tipo": "Veneno/Dragón", "info": "Fuente del fenómeno Dinamax."},
+
+        "Koraidon": {"tipo": "Lucha/Dragón", "info": "Un legendario antiguo de Paldea."},
+        "Miraidon": {"tipo": "Eléctrico/Dragón", "info": "Un legendario futurista de Paldea."}
+
+    }
+
+    pokemon = random.choice(list(legendarios.keys()))
+    data = legendarios[pokemon]
+
+    mensaje = (
+        f"🌟 **Pokémon Legendario encontrado: {pokemon}!**\n"
+        f"🔥 Tipo: {data['tipo']}\n"
+        f"📖 Información: {data['info']}"
+    )
+
+    await ctx.send(mensaje)
